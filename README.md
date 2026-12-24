@@ -6,7 +6,7 @@ A high-precision, wide-range frequency counter library for the **ESP32-C3** capa
 
 Because the ESP32-C3 lacks a dedicated hardware Pulse Counter (`PCNT`) peripheral, this library combines **GP-SPI2 Slave + Circular GDMA** with a **40 MHz (25 ns resolution) free-running GPTimer** to achieve low-CPU-overhead reciprocal frequency measurements across the entire spectrum.
 
-*(Note: Named `ESP32C3FreqCounter2` to coexist cleanly alongside the SPI-Master-based `ESP32C3FreqCounter` library.)*
+*(Note: Named `ESP32C3FreqCounter2` to coexist cleanly alongside the SPI-Master-based `ESP32C3FreqCounter` library siliconvalley4066/FreqCountESP32C3.)*
 
 ---
 
