@@ -189,6 +189,29 @@ void loop() {
 
 ---
 
+## Included Examples
+
+This library comes with two ready-to-use example sketches under the `examples/` directory:
+
+1. **`examples/BasicCounter/BasicCounter.ino`**
+   - **All-in-One Counter & Signal Generator:** Combines `ESP32C3FreqCounter2` with `ESP32C3TestGenerator2` (`GPIO 5` test output) and a tactile push button (`GPIO 10` to `GND`).
+   - Allows instant self-testing by jumpering `GPIO 5` directly to `GPIO 6`.
+   - Supports real-time test frequency control (`1Hz` – `40MHz`, e.g., `1`, `123456`, `40000000`), and NVS ppm calibration via Serial commands (`cal`, `calreset`).
+   - Supports calibration with button press.
+
+     <img width="640" height="400" alt="ESP32C3FreqBasic" src="image/ESP32C3FreqTest2.png">
+
+2. **`examples/OledCounter/OledCounter.ino`**
+   - **Standalone Portable Meter with OLED & Mode Button:** Adds a 128×64 I2C OLED display (`SSD1306` on `SDA: GPIO 8`, `SCL: GPIO 9`) and a tactile push button (`GPIO 10` to `GND`).
+   - Allows instant self-testing by jumpering `GPIO 5` directly to `GPIO 6`.
+   - Supports real-time test frequency control (`1Hz` – `40MHz`, e.g., `1`, `123456`, `40000000`), and NVS ppm calibration via Serial commands (`cal`, `calreset`).
+   - Supports calibration with button press:
+   - *Requires `Adafruit SSD1306` and `Adafruit GFX Library`.*
+
+     <img width="640" height="400" alt="ESP32C3FreqBasic" src="image/ESP32C3FreqOled2.png">
+
+---
+
 ## License
 
 This project is open-source and available under the GPL-3.0 license.
