@@ -212,6 +212,14 @@ This library comes with two ready-to-use example sketches under the `examples/` 
 
 ---
 
+## Safety & Input Conditioning Notice
+
+- The ESP32-C3 GPIO pins are **3.3V tolerant only**. Applying 5V logic or negative voltages directly will damage the chip.
+- For 5V digital signals, use a resistive voltage divider (e.g., 1.8kΩ + 3.3kΩ) or a 3.3V level shifter.
+- For sine waves or slow-edge analog signals, condition the input through a **Schmitt Trigger buffer** (such as `74HC14` or `74LVC1G14` powered at 3.3V) before feeding it into `GPIO 6`.
+
+---
+
 ## License
 
 This project is open-source and available under the GPL-3.0 license.
