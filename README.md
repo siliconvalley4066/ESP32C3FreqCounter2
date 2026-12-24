@@ -33,9 +33,7 @@ The library automatically switches between two measurement engines depending on 
 | **No Signal** | `[---]` | **Timeout Monitor** | Reports `0.0 Hz` (`No Signal`) if no valid edges are detected for 2.5 seconds. |
 
 > **Measurement Accuracy & 3-Point Median Spike Rejection:**  
-> Based on the 40 MHz (`25 ns` tick) hardware timer, the baseline measurement resolution is **0.025 ppm** (`±1 Hz` at 40 MHz). Because the timer count is latched inside a software Interrupt Service Routine (ISR), occasional critical sections from USB-CDC serial transfers or I2C OLED updates can delay raw timestamp capture by a few microseconds (causing isolated raw spikes of **±20 to 50 Hz at 20 MHz** or up to **±265 Hz at 40 MHz**). To eliminate these transient jumps while preserving real pulse counts, `update()` applies a **3-point median filter** that automatically resets whenever the input frequency shifts by more than **0.1% (1,000 ppm)**.
-> **Measurement Accuracy & Interrupt Timestamp Jitter Note:**  
-> Based on the 40 MHz (`25 ns` tick) hardware timer, the baseline measurement resolution is **0.025 ppm** (`±1 Hz` at 40 MHz). However, because the timer count is latched inside a software Interrupt Service Routine (ISR), occasional critical sections from USB-CDC serial transfers or I2C OLED updates can delay timestamp capture by a few microseconds. This causes occasional transient frequency jumps—typically around **±20 to 50 Hz at 20 MHz** (1.5–2.6 µs delay) and up to **±265 Hz at 40 MHz** (~6.6 µs delay). No pulses are ever lost; the positive and negative offsets cancel out on the immediately following measurement cycle.
+> Based on the 40 MHz (`25 ns` tick) hardware timer, the baseline measurement resolution is **0.025 ppm** (`±1 Hz` at 40 MHz). Because the timer count is latched inside a software Interrupt Service Routine (ISR), occasional critical sections from USB-CDC serial transfers or I2C OLED updates can delay raw timestamp capture by a few microseconds (causing isolated raw spikes of **±200 Hz at 20 MHz** or up to **±400 Hz at 40 MHz**). To eliminate these transient jumps while preserving real pulse counts, `update()` applies a **3-point median filter** that automatically resets whenever the input frequency shifts by more than **0.1% (1,000 ppm)**.
 
 ---
 
@@ -158,11 +156,11 @@ Both `BasicCounter.ino` and `OledCounter.ino` support one-touch pushbutton and s
 ## Quick Start Example
 
 ```cpp
-#include <ESP32C3FreqCounter.h>
-#include <ESP32C3TestGenerator.h>
+#include <ESP32C3FreqCounter2.h>
+#include <ESP32C3TestGenerator2.h>
 
-ESP32C3FreqCounter counter;
-ESP32C3TestGenerator testGen;
+ESP32C3FreqCounter2 counter;
+ESP32C3TestGenerator2 testGen;
 
 void setup() {
   Serial.begin(115200);
